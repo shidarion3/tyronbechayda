@@ -21,7 +21,8 @@ export default function Home() {
   const [isAtBottom, setIsAtBottom] = useState(false);
 
   // Layout States
-  const [activeTab, setActiveTab] = useState("OA_SOURCING");
+  const showOaSourcing = false; // Change to true later to show [OA_SOURCING] again
+  const [activeTab, setActiveTab] = useState("OPS_SYSTEMS");
   const [activeToolFilter, setActiveToolFilter] = useState("ALL");
 
   const skills = [
@@ -470,13 +471,15 @@ export default function Home() {
 
             {/* THE TAB NAVIGATION */}
             <div className="flex flex-wrap border-b-2 border-neutral-800 mb-12 font-mono text-sm">
-              <button
-                onClick={() => { setActiveTab("OA_SOURCING"); clickSound(); }}
-                onMouseEnter={tickSound}
-                className={`px-6 py-3 uppercase tracking-widest transition-all ${activeTab === "OA_SOURCING" ? "text-cyan-400 border-b-2 border-cyan-400 -mb-[2px] bg-cyan-400/10" : "text-neutral-500 hover:text-neutral-300"}`}
-              >
-                [OA_SOURCING]
-              </button>
+             {showOaSourcing && (
+                  <button
+                    onClick={() => { setActiveTab("OA_SOURCING"); clickSound(); }}
+                    onMouseEnter={tickSound}
+                    className={`px-6 py-3 uppercase tracking-widest transition-all ${activeTab === "OA_SOURCING" ? "text-cyan-400 border-b-2 border-cyan-400 -mb-[2px] bg-cyan-400/10" : "text-neutral-500 hover:text-neutral-300"}`}
+                  >
+                    [OA_SOURCING]
+                  </button>
+                )}
               <button
                 onClick={() => { setActiveTab("OPS_SYSTEMS"); clickSound(); }}
                 onMouseEnter={tickSound}
@@ -491,7 +494,7 @@ export default function Home() {
               <AnimatePresence mode="wait">
 
                 {/* TAB 1: ONLINE ARBITRAGE SOURCING */}
-                {activeTab === "OA_SOURCING" && (
+                {showOaSourcing && activeTab === "OA_SOURCING" && (
                   <motion.div
                     key="oa_sourcing_tab"
                     initial={{ opacity: 0, y: 20 }}
