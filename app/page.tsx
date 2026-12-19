@@ -21,14 +21,25 @@ export default function Home() {
   const [isAtBottom, setIsAtBottom] = useState(false);
 
   // Layout States
-  const showOaSourcing = false; // Change to true later to show [OA_SOURCING] again
+// Layout States
+  const showOtherProjects = true; // Flip to false anytime to hide [OTHER_PROJECTS]
   const [activeTab, setActiveTab] = useState("OPS_SYSTEMS");
   const [activeToolFilter, setActiveToolFilter] = useState("ALL");
+
+
+  // --- MOCK DATA: OTHER PROJECTS (VA, RESEARCH & DEV) ---
+  const otherProjects = [
+    { id: 1, title: "AU_TRAINER_LEAD_GEN", type: "DATA_RESEARCH", color: "border-cyan-400", img: "/other-lead-gen.png" },
+    { id: 2, title: "SMARTB_BRGY_PORTAL", type: "WEB_&_MOBILE_DEV", color: "border-fuchsia-400", img: "/other-smartb.png" },
+    { id: 3, title: "GCAL_VA_SCHEDULE", type: "ADMIN_OPS", color: "border-yellow-400", img: "/other-gcal.png" },
+    { id: 4, title: "PORTFOLIO_WEBSITE", type: "REACT_VERCEL", color: "border-emerald-400", img: "/other-portfolio.png" },
+  ];
+
 
   const skills = [
     "Amazon Product Research",
     "Online Arbitrage Sourcing",
-    "Keepa & SellerAmp Analytics",
+    "Internet Researching",
     "Amazon Catalog & Ops",
     "Virtual Assistance"
   ];
@@ -240,14 +251,6 @@ export default function Home() {
         <button onClick={() => { clickSound(); setThemeMode((prev) => (prev + 1) % 3); }} onMouseEnter={tickSound} className="bg-neutral-900 border-2 border-cyan-400 text-cyan-400 font-mono text-xs font-bold px-3 py-1.5 shadow-[4px_4px_0px_0px_#22d3ee] active:translate-y-1 active:translate-x-1 active:shadow-none transition-all uppercase hover:bg-cyan-400 hover:text-neutral-900">[ TOGGLE_THEME ]</button>
       </div>
 
-      {/* LIVE TELEMETRY */}
-      <div className={`absolute bottom-6 right-6 z-[100] bg-neutral-950/80 backdrop-blur-sm border border-neutral-800 p-3 font-mono text-[10px] text-neutral-500 uppercase tracking-widest text-right pointer-events-none transition-opacity duration-300 ${isAtBottom ? 'opacity-0' : 'opacity-100'}`}>
-        <div className="text-cyan-400 font-bold mb-1">AMZ.TELEMETRY_ACTIVE</div>
-        <div>MODE: OA_PRODUCT_RESEARCH</div>
-        <div>DATE: {new Date().toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' })}</div>
-        <div>TIME: {time}</div>
-        <div className="flex items-center justify-end gap-2 mt-1"><span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span> FEED_STABLE</div>
-      </div>
 
       {/* --- VIDEO DEMO MODAL --- */}
       <AnimatePresence>
@@ -471,15 +474,6 @@ export default function Home() {
 
             {/* THE TAB NAVIGATION */}
             <div className="flex flex-wrap border-b-2 border-neutral-800 mb-12 font-mono text-sm">
-             {showOaSourcing && (
-                  <button
-                    onClick={() => { setActiveTab("OA_SOURCING"); clickSound(); }}
-                    onMouseEnter={tickSound}
-                    className={`px-6 py-3 uppercase tracking-widest transition-all ${activeTab === "OA_SOURCING" ? "text-cyan-400 border-b-2 border-cyan-400 -mb-[2px] bg-cyan-400/10" : "text-neutral-500 hover:text-neutral-300"}`}
-                  >
-                    [OA_SOURCING]
-                  </button>
-                )}
               <button
                 onClick={() => { setActiveTab("OPS_SYSTEMS"); clickSound(); }}
                 onMouseEnter={tickSound}
@@ -487,54 +481,23 @@ export default function Home() {
               >
                 [OPS_SYSTEMS]
               </button>
+
+              {showOtherProjects && (
+                <button
+                  onClick={() => { setActiveTab("OTHER_PROJECTS"); clickSound(); }}
+                  onMouseEnter={tickSound}
+                  className={`px-6 py-3 uppercase tracking-widest transition-all ${activeTab === "OTHER_PROJECTS" ? "text-cyan-400 border-b-2 border-cyan-400 -mb-[2px] bg-cyan-400/10" : "text-neutral-500 hover:text-neutral-300"}`}
+                >
+                  [OTHER_PROJECTS]
+                </button>
+              )}
             </div>
 
             {/* THE CONTENT AREA */}
             <div className="min-h-0">
               <AnimatePresence mode="wait">
 
-                {/* TAB 1: ONLINE ARBITRAGE SOURCING */}
-                {showOaSourcing && activeTab === "OA_SOURCING" && (
-                  <motion.div
-                    key="oa_sourcing_tab"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.3 }}
-                    className="bg-neutral-900 border-2 border-neutral-700 p-8 shadow-[8px_8px_0px_0px_#22d3ee]"
-                  >
-                    <div className="flex flex-col md:flex-row gap-10 items-start">
-                      <div className="w-full md:w-1/2 space-y-6">
-                        <div className="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-400 text-xs font-black font-mono uppercase tracking-widest self-start border border-cyan-500/50">+ AMAZON_OA_PROTOCOL</div>
-                        <h3 className="text-4xl font-black text-white uppercase glitch-hover" data-text="Product Research & Lead Vetting">Product Research &amp; Lead Vetting</h3>
-                        <p className="text-neutral-400 text-lg leading-relaxed">
-                          Sourcing profitable Online Arbitrage and wholesale leads across US retail channels—checking sales velocity, Buy Box stability, profit targets, IP complaint risks, and Hazmat flags before capital is committed.
-                        </p>
-                        <div className="flex flex-wrap gap-3 pt-4">
-                          {["Keepa", "SellerAmp SAS", "Buy Box Analysis", "IP & Hazmat Check"].map(tech => (
-                            <span key={tech} className="text-xs font-mono font-bold px-2 py-1 bg-neutral-800 text-cyan-400 border border-neutral-700 cursor-default" onMouseEnter={tickSound}>{tech}</span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => { clickSound(); setActiveImageUrl("/oa-sourcing.png"); setIsImageModalOpen(true); }}
-                        onMouseEnter={tickSound}
-                        className="w-full md:w-1/2 aspect-video bg-neutral-950 border-2 border-neutral-700 hover:border-cyan-400 flex items-center justify-center relative overflow-hidden mt-4 md:mt-0 p-2 group cursor-zoom-in transition-colors"
-                      >
-                        <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(34,211,238,0.1)_50%,transparent_75%)] bg-[length:250%_250%,100%_100%] animate-[gradient_3s_linear_infinite] z-10 pointer-events-none"></div>
-                        <img
-                          src="/oa-sourcing.png"
-                          alt="Online Arbitrage Sourcing Workflow"
-                          className="max-w-full max-h-full object-contain opacity-85 group-hover:opacity-100 grayscale group-hover:grayscale-0 transition-all duration-300"
-                        />
-                      </button>
-                    </div>
-                  </motion.div>
-                )}
-
-                {/* TAB 2: OPERATIONS & SYSTEMS */}
+                {/* TAB 1: OPERATIONS & SYSTEMS (DEFAULT) */}
                 {activeTab === "OPS_SYSTEMS" && (
                   <motion.div
                     key="ops_systems_tab"
@@ -547,49 +510,114 @@ export default function Home() {
                     <div className="flex flex-col md:flex-row gap-10">
                       <div className="w-full md:w-1/3 space-y-6">
                         <div className="inline-block px-3 py-1 bg-yellow-400/20 text-yellow-400 text-xs font-black font-mono uppercase tracking-widest border border-yellow-400/50">+ SYSTEM_ARCHIVE</div>
-                        <h3 className="text-3xl font-black text-white uppercase glitch-hover" data-text="Lead & SOP Vault">Lead &amp; SOP Vault</h3>
+                        <h3 className="text-3xl font-black text-white uppercase glitch-hover" data-text="Lead & SOP Vault">Lead & SOP Vault</h3>
                         <p className="text-neutral-400 text-sm">Clean lead trackers, sourcing SOPs, and listing workflows built for repeatable Amazon operations.</p>
                         <button onClick={() => { clickSound(); setIsVaultOpen(true); }} onMouseEnter={tickSound} className="mt-4 px-4 py-2 bg-yellow-400 text-black font-bold font-mono text-xs uppercase tracking-widest hover:bg-white transition-colors">
                           Open Vault Directory
                         </button>
                       </div>
                       <div className="w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {vaultProjects.slice(0, 4).map((project) => (
-                        <button
-                          type="button"
-                          key={`ops-preview-${project.id}`}
-                          onClick={() => {
-                            clickSound();
-                            setActiveImageUrl(project.img);
-                            setIsImageModalOpen(true);
-                          }}
-                          onMouseEnter={tickSound}
-                          className={`w-full border-2 ${project.color} bg-black flex flex-col p-2.5 group cursor-zoom-in text-left transition-colors hover:bg-neutral-950`}
-                        >
-                          {/* DEDICATED IMAGE FRAME */}
-                          <div className="w-full aspect-video bg-neutral-950 border border-neutral-800 flex items-center justify-center overflow-hidden mb-2.5">
-                            <img
-                              src={project.img}
-                              alt={project.title}
-                              onError={(e) => {
-                                e.currentTarget.style.display = "none";
-                              }}
-                              className="w-full h-full object-contain opacity-85 group-hover:opacity-100 grayscale group-hover:grayscale-0 transition-all duration-300"
-                            />
-                          </div>
+                        {vaultProjects.slice(0, 4).map((project) => (
+                          <button
+                            type="button"
+                            key={`ops-preview-${project.id}`}
+                            onClick={() => {
+                              clickSound();
+                              setActiveImageUrl(project.img);
+                              setIsImageModalOpen(true);
+                            }}
+                            onMouseEnter={tickSound}
+                            className={`w-full border-2 ${project.color} bg-black flex flex-col p-2.5 group cursor-zoom-in text-left transition-colors hover:bg-neutral-950`}
+                          >
+                            {/* DEDICATED IMAGE FRAME */}
+                            <div className="w-full aspect-video bg-neutral-950 border border-neutral-800 flex items-center justify-center overflow-hidden mb-2.5">
+                              <img
+                                src={project.img}
+                                alt={project.title}
+                                onError={(e) => {
+                                  e.currentTarget.style.display = "none";
+                                }}
+                                className="w-full h-full object-contain opacity-85 group-hover:opacity-100 grayscale group-hover:grayscale-0 transition-all duration-300"
+                              />
+                            </div>
 
-                          {/* CLEAN TEXT FOOTER */}
-                          <div className="flex flex-col gap-1">
-                            <span className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider">
-                              {project.type}
-                            </span>
-                            <span className="text-xs font-bold text-white font-mono truncate">
-                              {project.title}
-                            </span>
-                          </div>
-                        </button>
-                      ))}
+                            {/* CLEAN TEXT FOOTER */}
+                            <div className="flex flex-col gap-1">
+                              <span className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider">
+                                {project.type}
+                              </span>
+                              <span className="text-xs font-bold text-white font-mono truncate">
+                                {project.title}
+                              </span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
                     </div>
+                  </motion.div>
+                )}
+
+                {/* TAB 2: OTHER PROJECTS (VA, RESEARCH & DEV) */}
+                {showOtherProjects && activeTab === "OTHER_PROJECTS" && (
+                  <motion.div
+                    key="other_projects_tab"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.3 }}
+                    className="bg-neutral-900 border-2 border-neutral-700 p-8 shadow-[8px_8px_0px_0px_#22d3ee]"
+                  >
+                    <div className="flex flex-col md:flex-row gap-10">
+                      <div className="w-full md:w-1/3 space-y-6">
+                        <div className="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-400 text-xs font-black font-mono uppercase tracking-widest border border-cyan-500/50">+ SELECTED_BUILDS</div>
+                        <h3 className="text-3xl font-black text-white uppercase glitch-hover" data-text="VA & Dev Projects">VA & Dev Projects</h3>
+                        <p className="text-neutral-400 text-sm">
+                          A mix of freelance data research, community web/mobile development, executive scheduling, and custom frontend builds.
+                        </p>
+                        <div className="flex flex-wrap gap-2 pt-2">
+                          {["Lead Research", "Flutter & Firebase", "Google Calendar", "React / Vercel"].map(tech => (
+                            <span key={tech} className="text-xs font-mono font-bold px-2 py-1 bg-neutral-800 text-cyan-400 border border-neutral-700 cursor-default" onMouseEnter={tickSound}>{tech}</span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {otherProjects.map((project) => (
+                          <button
+                            type="button"
+                            key={`other-preview-${project.id}`}
+                            onClick={() => {
+                              clickSound();
+                              setActiveImageUrl(project.img);
+                              setIsImageModalOpen(true);
+                            }}
+                            onMouseEnter={tickSound}
+                            className={`w-full border-2 ${project.color} bg-black flex flex-col p-2.5 group cursor-zoom-in text-left transition-colors hover:bg-neutral-950`}
+                          >
+                            {/* DEDICATED IMAGE FRAME */}
+                            <div className="w-full aspect-video bg-neutral-950 border border-neutral-800 flex items-center justify-center overflow-hidden mb-2.5">
+                              <img
+                                src={project.img}
+                                alt={project.title}
+                                onError={(e) => {
+                                  e.currentTarget.style.display = "none";
+                                }}
+                                className="w-full h-full object-contain opacity-85 group-hover:opacity-100 grayscale group-hover:grayscale-0 transition-all duration-300"
+                              />
+                            </div>
+
+                            {/* CLEAN TEXT FOOTER */}
+                            <div className="flex flex-col gap-1">
+                              <span className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider">
+                                {project.type}
+                              </span>
+                              <span className="text-xs font-bold text-white font-mono truncate">
+                                {project.title}
+                              </span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   </motion.div>
                 )}
@@ -634,7 +662,7 @@ export default function Home() {
             <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest mb-3 inline-flex items-center gap-3">
               <span className="w-8 h-px bg-cyan-400"></span> SYS.AMAZON_STACK <span className="w-8 h-px bg-cyan-400"></span>
             </span>
-            <h2 className="text-3xl md:text-5xl font-black text-white uppercase glitch-hover" data-text="Tools & Technologies">Tools &amp; Technologies</h2>
+            <h2 className="text-3xl md:text-5xl font-black text-white uppercase glitch-hover" data-text="Tools & Technologies">Tools & Technologies</h2>
           </div>
 
           <div className="relative flex overflow-hidden py-2">
@@ -690,17 +718,17 @@ export default function Home() {
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="col-span-1 md:col-span-2 bg-neutral-900 border-2 border-neutral-700 p-8 shadow-[8px_8px_0px_0px_#d946ef]">
                 <h3 className="text-2xl font-black mb-6 text-white uppercase tracking-tight glitch-hover" data-text="Source Smart. Vet Strict. Scale.">Source Smart. Vet Strict. Scale.</h3>
                 <p className="text-neutral-400 text-lg leading-relaxed mb-4">
-                  I specialize in <span className="text-cyan-400 font-bold">Amazon Product Research</span> and <span className="text-fuchsia-400 font-bold">Online Arbitrage</span> sourcing—using <span className="text-yellow-400 font-bold">Keepa &amp; SellerAmp</span> to vet sales rank, Buy Box stability, profit margins, and compliance risks alongside organized VA and listing workflows.
+                  I specialize in <span className="text-cyan-400 font-bold">Amazon Product Research</span> and <span className="text-fuchsia-400 font-bold">Online Arbitrage</span> sourcing—using <span className="text-yellow-400 font-bold">Keepa & SellerAmp</span> to vet sales rank, Buy Box stability, profit margins, and compliance risks alongside organized VA and listing workflows.
                 </p>
               </motion.div>
 
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="col-span-1 md:col-span-2 bg-neutral-900 border-2 border-neutral-700 p-8 shadow-[8px_8px_0px_0px_#eab308]">
                 <h4 className="font-mono text-xs text-yellow-400 uppercase tracking-widest mb-6">SYSTEM_DIAGNOSTICS // AMAZON_STACK</h4>
                 <div className="font-mono text-sm space-y-4">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-neutral-800 pb-2 hover:text-white transition-colors" onMouseEnter={tickSound}><span className="text-neutral-500">RESEARCH [Product &amp; OA]</span><span className="text-white font-bold">Keepa, SellerAmp SAS, Google Sheets</span></div>
-                  <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-neutral-800 pb-2 hover:text-white transition-colors" onMouseEnter={tickSound}><span className="text-neutral-500">VETTING [Risk &amp; Profit]</span><span className="text-white font-bold">BSR Velocity, Buy Box, IP &amp; Hazmat</span></div>
-                  <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-neutral-800 pb-2 hover:text-white transition-colors" onMouseEnter={tickSound}><span className="text-neutral-500">OPERATIONS [VA &amp; Listings]</span><span className="text-white font-bold">Seller Central, Notion, Slack, Google Drive</span></div>
-                  <div className="flex flex-col md:flex-row md:items-center justify-between hover:text-white transition-colors" onMouseEnter={tickSound}><span className="text-neutral-500">COMMERCE &amp; MEDIA</span><span className="text-white font-bold">Shopify, WordPress, Canva, CapCut</span></div>
+                  <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-neutral-800 pb-2 hover:text-white transition-colors" onMouseEnter={tickSound}><span className="text-neutral-500">RESEARCH [Product & OA]</span><span className="text-white font-bold">Keepa, SellerAmp SAS, Google Sheets</span></div>
+                  <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-neutral-800 pb-2 hover:text-white transition-colors" onMouseEnter={tickSound}><span className="text-neutral-500">VETTING [Risk & Profit]</span><span className="text-white font-bold">BSR Velocity, Buy Box, IP & Hazmat</span></div>
+                  <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-neutral-800 pb-2 hover:text-white transition-colors" onMouseEnter={tickSound}><span className="text-neutral-500">OPERATIONS [VA & Listings]</span><span className="text-white font-bold">Seller Central, Notion, Slack, Google Drive</span></div>
+                  <div className="flex flex-col md:flex-row md:items-center justify-between hover:text-white transition-colors" onMouseEnter={tickSound}><span className="text-neutral-500">COMMERCE & MEDIA</span><span className="text-white font-bold">Shopify, WordPress, Canva, CapCut</span></div>
                 </div>
               </motion.div>
             </div>
@@ -712,9 +740,8 @@ export default function Home() {
           <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} className="max-w-4xl mx-auto">
             <div className="bg-cyan-400 p-12 md:p-20 text-center border-4 border-neutral-950 shadow-[12px_12px_0px_0px_#d946ef] relative overflow-hidden">
               <h2 className="text-4xl md:text-6xl font-black mb-6 text-neutral-950 tracking-tighter uppercase glitch-hover" data-text="SCALE YOUR AMAZON CATALOG">Scale Your Amazon Catalog</h2>
-              <p className="text-neutral-900 font-medium text-lg mb-10 max-w-xl mx-auto">Looking for vetted Online Arbitrage leads, Keepa/SellerAmp audits, or a reliable listing &amp; operations VA? Let&apos;s build a steady pipeline.</p>
-              <a href="mailto:your.email@example.com" className="inline-flex items-center justify-center px-10 py-5 bg-neutral-950 text-cyan-400 font-black font-mono text-lg uppercase tracking-widest border-2 border-neutral-950 hover:text-fuchsia-400 transition-colors" onMouseEnter={tickSound} onClick={clickSound}>&gt; INITIALIZE_CONTACT</a>
-            </div>
+              <p className="text-neutral-900 font-medium text-lg mb-10 max-w-xl mx-auto">Looking for vetted Online Arbitrage leads, Keepa/SellerAmp audits, or a reliable listing & operations VA? Let's build a steady pipeline.</p>
+<a href="mailto:your.email@example.com" className="inline-flex items-center justify-center px-10 py-5 bg-neutral-950 text-cyan-400 font-black font-mono text-lg uppercase tracking-widest border-2 border-neutral-950 hover:text-fuchsia-400 transition-colors" onMouseEnter={tickSound} onClick={clickSound}>&gt; INITIALIZE_CONTACT</a>            </div>
           </motion.div>
         </section>
 
